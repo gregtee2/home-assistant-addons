@@ -1,3 +1,7 @@
+## [2.1.269] - 2026-12-04
+### Added
+- Live Glowing Wires: connections now glow and animate with flowing energy pulses when active, tint HSV/Kelvin color wires with the live color flowing through them, and automatically disable glow/animation in Performance Mode.
+
 ## [2.1.268] - 2026-12-04
 ### Fixed
 - HA Generic Device: Enforce State now polls live Home Assistant state every 60 seconds in both backend (24/7 headless) and frontend, and automatically re-arms devices stuck in a failed state.
