@@ -1,3 +1,10 @@
+## [2.1.268] - 2026-12-04
+### Fixed
+- HA Generic Device: Enforce State now polls live Home Assistant state every 60 seconds in both backend (24/7 headless) and frontend, and automatically re-arms devices stuck in a failed state.
+- HA Generic Device: Backend turn-on now uses shared HSV/color-temperature normalization (fixing `brightness: 1` jumping to 255 and preventing invalid `hs_color` payloads in Kelvin mode); frontend turn-on now also passes `color_temp_kelvin`.
+- HA Generic Device: Confirmation timeouts now scale with the configured transition time (`max(2.5s, transition + 1.5s)`) to prevent mid-fade false retries on slower lights.
+- HA Generic Device: Backend Toggle mode checks live HA state before toggling, frontend runs trigger commands before HSV updates on rising edges, and effect exclusions match across `ha_` device ID prefixes.
+
 ## [2.1.267] - 2026-09-23
 ### Added
 - Station Schedule rows: days, start and end time, speakers, station, volume, and announcement volume, sent to Audio Output through a single Program wire.
