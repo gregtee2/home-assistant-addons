@@ -1,3 +1,8 @@
+## [2.1.270] - 2026-12-04
+### Improved
+- Smoother Pan & Zoom on large graphs: defers background graph re-evaluation and node DOM updates while actively panning/zooming (flushes immediately when you stop), adds GPU layer promotion (`will-change: transform`) and node layout containment (`contain: layout style`), and disables hardcoded `EDITOR_DEBUG` logging.
+- Faster Glowing Wires: replaced SVG `blur()`/`drop-shadow()` CSS filters with pure layered translucent SVG strokes for zero-rasterization neon glow (and keeps subtle live wire tinting visible in Performance Mode).
+
 ## [2.1.269] - 2026-12-04
 ### Added
 - Live Glowing Wires: connections now glow and animate with flowing energy pulses when active, tint HSV/Kelvin color wires with the live color flowing through them, and automatically disable glow/animation in Performance Mode.
