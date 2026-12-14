@@ -1,3 +1,8 @@
+## [2.1.271] - 2026-12-14
+### Fixed
+- Hue Light Node: the "Transition (ms)" control is now actually applied — color changes and on/off commands now send the transition time to the Hue Bridge (previously it only took effect when the browser was closed and the backend engine took over).
+- HA Generic Device Node: HSV color memory (`lastHsvInfo`) is only recorded after a turn-on command with color is confirmed sent successfully, so failed sends are properly retried instead of being marked as delivered.
+
 ## [2.1.270] - 2026-12-04
 ### Improved
 - Smoother Pan & Zoom on large graphs: defers background graph re-evaluation and node DOM updates while actively panning/zooming (flushes immediately when you stop), adds GPU layer promotion (`will-change: transform`) and node layout containment (`contain: layout style`), and disables hardcoded `EDITOR_DEBUG` logging.
