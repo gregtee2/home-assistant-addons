@@ -1,3 +1,7 @@
+## [2.1.272] - 2026-12-14
+### Fixed
+- All-in-One Color Control: the backend engine node now derives its color from the node's RGB sliders instead of a stale legacy `hueShift` property, so colors set in the browser (e.g. Red/Green sconce scenes) no longer shift to amber when the browser closes and the backend takes over.
+
 ## [2.1.271] - 2026-12-14
 ### Fixed
 - Hue Light Node: the "Transition (ms)" control is now actually applied — color changes and on/off commands now send the transition time to the Hue Bridge (previously it only took effect when the browser was closed and the backend engine took over).
