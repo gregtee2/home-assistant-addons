@@ -1,3 +1,7 @@
+## [2.1.273] - 2026-12-22
+### Fixed
+- Blank graph after returning to a backgrounded browser tab: the tab-hide "save my graph" backup could be silently skipped when the load-in-progress flag was stuck (background tabs throttle timers), and the startup restore skipped the server copy whenever any local copy existed. The backup push now clears a stale flag and retries, and startup now restores the freshest available graph (local vs. server, compared by timestamp) so a discarded or reloaded tab never lands on a blank canvas.
+
 ## [2.1.272] - 2026-12-14
 ### Fixed
 - All-in-One Color Control: the backend engine node now derives its color from the node's RGB sliders instead of a stale legacy `hueShift` property, so colors set in the browser (e.g. Red/Green sconce scenes) no longer shift to amber when the browser closes and the backend takes over.
