@@ -1,3 +1,7 @@
+## [2.1.275] - 2026-12-28
+### Added
+- HA Generic Device now supports HA **valve** entities (e.g. RainBird irrigation zones): valves appear in the device dropdown with a new "Valve" filter, and on/off triggers send `valve.open_valve` / `valve.close_valve` instead of `turn_on` / `turn_off`, in both the browser and the 24/7 backend engine.
+
 ## [2.1.274] - 2026-12-22
 ### Fixed
 - Blank graph after returning to a backgrounded browser tab (proper fix): on startup the editor now actually restores the freshest saved graph — local copy or the server's last-active copy, whichever is newer — instead of skipping restore whenever a local copy existed. Works in the Home Assistant add-on panel too. Save and Import now stamp a timestamp so freshness comparison is meaningful, and the "graph loading" flag is only treated as stale after 15s so a genuine in-progress load is never saved half-done.
