@@ -1,3 +1,7 @@
+## [2.1.276] - 2026-12-28
+### Fixed
+- HA Generic Device dropdown no longer shows ghost devices: HA keeps "restored" states for entities whose integration is gone (e.g. leftover `valve.*` entries from an old setup) — those now get filtered out of the device list instead of 404ing when selected, and duplicate dropdown entries for the same entity are deduped. (Rain Bird zones are `switch.*` entities; use the Switch filter.)
+
 ## [2.1.275] - 2026-12-28
 ### Added
 - HA Generic Device now supports HA **valve** entities (e.g. RainBird irrigation zones): valves appear in the device dropdown with a new "Valve" filter, and on/off triggers send `valve.open_valve` / `valve.close_valve` instead of `turn_on` / `turn_off`, in both the browser and the 24/7 backend engine.
