@@ -1,3 +1,7 @@
+## [2.1.283] - 2026-12-29
+### Fixed
+- **Sub-Graph enter/exit navigation:** Prevented concurrent Sub-Graph transitions and node/group duplication on exit, fixed locked/unlocked Backdrop group restoration, preserved boundary exposed ports on exit, and paused auto-save while inside a Sub-Graph.
+
 ## [2.1.282] - 2026-12-29
 ### Fixed
 - **Station weather history on HA Ingress:** Fixed double-prefixed `/api/hassio_ingress/<token>` URLs that caused `History request failed (404)` in the Station History viewer on the Home Assistant add-on.
