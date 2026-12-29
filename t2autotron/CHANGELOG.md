@@ -1,3 +1,7 @@
+## [2.1.284] - 2026-12-29
+### Added
+- **Sub-Graph rename & resize:** Added an explicit ✏️ Rename button next to the Sub-Graph title and a bottom-right ↘ drag handle to resize Sub-Graph nodes. Size is stored in `properties.width`/`height`, persisted through `serialize()`/`restore()`, and respects the height needed for exposed sockets. New Sub-Graphs now start at 240×160.
+
 ## [2.1.283] - 2026-12-29
 ### Fixed
 - **Sub-Graph enter/exit navigation:** Prevented concurrent Sub-Graph transitions and node/group duplication on exit, fixed locked/unlocked Backdrop group restoration, preserved boundary exposed ports on exit, and paused auto-save while inside a Sub-Graph.
