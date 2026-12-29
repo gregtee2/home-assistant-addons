@@ -1,3 +1,7 @@
+## [2.1.282] - 2026-12-29
+### Fixed
+- **Station weather history on HA Ingress:** Fixed double-prefixed `/api/hassio_ingress/<token>` URLs that caused `History request failed (404)` in the Station History viewer on the Home Assistant add-on.
+
 ## [2.1.281] - 2026-12-29
 ### Added
 - **Station weather history:** Store Ambient readings with hourly/daily summaries, expose history/backfill APIs, and add a full-screen interactive chart viewer with live updates.
