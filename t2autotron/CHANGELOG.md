@@ -1,3 +1,8 @@
+## [2.1.281] - 2026-12-29
+### Added
+- **Station weather history:** Store Ambient readings with hourly/daily summaries, expose history/backfill APIs, and add a full-screen interactive chart viewer with live updates.
+- **Weather history fixes:** Correct rain aggregation, serialize duplicate-safe writes, limit startup backfill, and protect/cap manual backfill requests.
+
 ## [2.1.280] - 2026-12-28
 ### Fixed
 - **Forecast Logic (browser + backend):** Socket listeners now always read live settings, keep daily and hourly results without wiping each other, and ignore hourly payloads from other days (e.g. clicking another day in the 5-Day Forecast panel). Fixed `hourlyDayOffset` window anchoring so future-day offsets evaluate that day's hours, and fixed percentage handling so `1%` rain chance stays `1%` instead of `100%`.
