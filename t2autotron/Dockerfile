@@ -37,6 +37,9 @@ COPY --from=builder /build/v3_migration/backend ./backend/
 # These modules live under v3_migration in the source repository.
 COPY --from=builder /build/v3_migration/shared ./shared/
 
+# Node catalog for server-side clip validation
+COPY --from=builder /build/v3_migration/tools/node-catalog.json ./tools/node-catalog.json
+
 # Copy built frontend to backend's static folder
 COPY --from=builder /build/v3_migration/frontend/dist ./backend/frontend/
 

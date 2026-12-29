@@ -1,3 +1,10 @@
+## [2.1.280] - 2026-12-28
+### Fixed
+- **Forecast Logic (browser + backend):** Socket listeners now always read live settings, keep daily and hourly results without wiping each other, and ignore hourly payloads from other days (e.g. clicking another day in the 5-Day Forecast panel). Fixed `hourlyDayOffset` window anchoring so future-day offsets evaluate that day's hours, and fixed percentage handling so `1%` rain chance stays `1%` instead of `100%`.
+- **Rain Suspend (browser + backend):** Track `rain` and `hold` rising edges independently so one active input never masks the other; persist `lastRain`/`lastHold` alongside `suspendUntil` in the backend so restarting mid-rain does not extend the pause; fixed local default state directory to `v3_migration/Saved_Graphs`; added live on-screen status redraw when suspension changes.
+- **Clip Tray & Validation:** Deleted clips now stay deleted across relay polls until their content changes; both the background poller and clip routes now load `node-catalog.json` automatically (and the add-on Docker image ships it) for full node/socket validation.
+- **Sample Sprinkler Clip:** Forecast Logic now only holds watering for that day while actual rain triggers the 3-day suspension (`triggerMode: "rain"`); removed duplicate copy in `tools/`.
+
 ## [2.1.279] - 2026-12-28
 ### Fixed
 - Forecast Logic and Rain Suspend output sockets now render on the right side of the node (label-first, flex-end), matching every other node; inputs stay socket-first on the left.
