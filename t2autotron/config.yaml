@@ -1,6 +1,6 @@
 name: "T2AutoTron"
 description: "Visual node-based smart home automation editor with real-time device control"
-version: "2.1.276"
+version: "2.1.277"
 slug: "t2autotron"
 url: "https://github.com/gregtee2/T2AutoTron"
 arch:
@@ -31,6 +31,8 @@ options:
   hue_bridge_ip: ""
   hue_username: ""
   chatterbox_url: ""
+  clip_relay_url: ""
+  clip_relay_token: ""
 schema:
   log_level: list(debug|info|warning|error)
   openweathermap_api_key: str?
@@ -41,6 +43,8 @@ schema:
   hue_bridge_ip: str?
   hue_username: str?
   chatterbox_url: str?
+  clip_relay_url: str?
+  clip_relay_token: password?
 
 
 

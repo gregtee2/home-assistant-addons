@@ -19,6 +19,8 @@ if [ -f "$CONFIG_PATH" ]; then
     HUE_BRIDGE_IP=$(jq -r '.hue_bridge_ip // ""' $CONFIG_PATH)
     HUE_USERNAME=$(jq -r '.hue_username // ""' $CONFIG_PATH)
     CHATTERBOX_URL=$(jq -r '.chatterbox_url // ""' $CONFIG_PATH)
+    CLIP_RELAY_URL=$(jq -r '.clip_relay_url // ""' $CONFIG_PATH)
+    CLIP_RELAY_TOKEN=$(jq -r '.clip_relay_token // ""' $CONFIG_PATH)
 else
     echo "Note: Running without Home Assistant options file (local testing mode)"
     LOG_LEVEL="${LOG_LEVEL:-info}"
@@ -57,6 +59,8 @@ export VERBOSE_LOGGING=$([ "$LOG_LEVEL" = "debug" ] && echo "true" || echo "fals
 [ -n "$HUE_BRIDGE_IP" ] && export HUE_BRIDGE_IP
 [ -n "$HUE_USERNAME" ] && export HUE_USERNAME
 [ -n "$CHATTERBOX_URL" ] && export CHATTERBOX_URL
+[ -n "$CLIP_RELAY_URL" ] && export CLIP_RELAY_URL
+[ -n "$CLIP_RELAY_TOKEN" ] && export CLIP_RELAY_TOKEN
 
 # Create data directory for persistent storage
 mkdir -p /data/graphs

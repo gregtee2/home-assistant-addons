@@ -1,3 +1,9 @@
+## [2.1.277] - 2026-12-28
+### Added
+- **Forecast Logic node** (browser + 24/7 backend engine): precipitation-probability thresholds from the same forecast services the 5-Day Forecast panel uses — daily max over N days and hourly max over the next N hours, with boolean and raw-% outputs.
+- **Rain Suspend node** (browser + backend engine): latches a suspension for N days (or hours) on the rising edge of rain or a forecast hold; the backend persists `suspendUntil` to disk so suspensions survive restarts.
+- **Insert Clip**: Dock button that lists agent-authored graph fragments ("clips") and pastes them as disconnected islands offset from the live graph — nothing is auto-wired. Clips arrive via a token-protected desktop relay (new `clip_relay_url` / `clip_relay_token` add-on options) that the add-on polls, validating every clip against the node catalog before it enters the tray. Direct `POST /api/engine/clips` submission is also supported.
+
 ## [2.1.276] - 2026-12-28
 ### Fixed
 - HA Generic Device dropdown no longer shows ghost devices: HA keeps "restored" states for entities whose integration is gone (e.g. leftover `valve.*` entries from an old setup) — those now get filtered out of the device list instead of 404ing when selected, and duplicate dropdown entries for the same entity are deduped. (Rain Bird zones are `switch.*` entities; use the Switch filter.)
