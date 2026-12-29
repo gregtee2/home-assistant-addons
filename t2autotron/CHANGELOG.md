@@ -1,3 +1,7 @@
+## [2.1.278] - 2026-12-28
+### Fixed
+- Insert Clip now pastes immediately: the paste function was only published after the first keypress, so clicking a clip before pressing any key showed "Editor is not ready yet".
+
 ## [2.1.277] - 2026-12-28
 ### Added
 - **Forecast Logic node** (browser + 24/7 backend engine): precipitation-probability thresholds from the same forecast services the 5-Day Forecast panel uses — daily max over N days and hourly max over the next N hours, with boolean and raw-% outputs.
